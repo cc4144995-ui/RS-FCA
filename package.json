@@ -1,8 +1,8 @@
 {
   "name": "RS-FCA",
   "version": "1.0.0",
-  "description": "Rahat Mahmud's FCA",
-  "keywords": ["facebook", "chat", "api", "messenger", "bot", "fca", "fca-rm", "goatbot", "rahat"],
+  "description": "Rahat Khan's FCA",
+  "keywords": ["facebook", "chat", "api", "messenger", "bot", "fca", "rs-fca", "goatbot", "rahat"],
   "main": "index.js",
   "types": "index.d.ts",
   "exports": {
@@ -19,9 +19,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/maybe-rm/fca-rm.git"
+    "url": "https://github.com/cc4144995-ui/RS-FCA"
   },
-  "author": "Rahat Mahmud",
+  "author": "Rahat Khan",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"
