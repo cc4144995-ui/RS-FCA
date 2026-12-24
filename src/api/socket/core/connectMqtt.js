@@ -310,7 +310,13 @@ module.exports = function createListenMqtt(deps) {
       };
       const topic = ctx.syncToken ? "/messenger_sync_get_diffs" : "/messenger_sync_create_queue";
       if (ctx.syncToken) { queue.last_seq_id = ctx.lastSeqId; queue.sync_token = ctx.syncToken; }
-      mqttClient.publish(topic, JSON.stringify(queue), { qos: 1, retain: false });
+      mqttClient.publish(topic, JSON.stringify(queue), { qos: 1, retain: false }, (err) => {
+  if (err) {
+    logger(`mqtt queue publish failed: ${err.message}`, "error");
+  } else {
+    logger(`mqtt queue publish acknowledged: ${topic}`, "info");
+  }
+});
       mqttClient.publish("/foreground_state", JSON.stringify({ foreground: chatOn }), { qos: 1 });
       mqttClient.publish("/set_client_settings", JSON.stringify({ make_user_available_when_in_foreground: true }), { qos: 1 });
       let rTimeout = setTimeout(function () {
@@ -365,6 +371,14 @@ module.exports = function createListenMqtt(deps) {
         } else if (jsonMessage.type === "jewel_requests_remove_old") {
           globalCallback(null, { type: "friend_request_cancel", actorFbId: jsonMessage.from.toString(), timestamp: Date.now().toString() });
         } else if (topic === "/t_ms") {
+          logger(
+            `mqtt /t_ms received: ${JSON.stringify({
+              firstDeltaSeqId: jsonMessage.firstDeltaSeqId || null,
+              lastIssuedSeqId: jsonMessage.lastIssuedSeqId || null,
+              hasSyncToken: !!jsonMessage.syncToken
+            })}`,
+            "info"
+          );
           ctx._lastTmsAt = Date.now();
           ctx._reconnectAttempts = 0;
           ctx._badPuback = 0;
