@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.backup
+*.bak
+.DS_Store
+npm-debug.log*
+src/api/socket/core/connectMqtt.js.backup
